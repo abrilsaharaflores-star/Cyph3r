@@ -9,24 +9,32 @@ namespace cyph3r {
 //Encargado: Alef Luna
 int printMenu(string &user, int &usuario);
 
+void printDispMetod();
+
+void printInfo(const int &met);
+
+//Encargado: Alef Luna
+void printMsjRep(const string &cifrado, string &rep);
+
 //Encargado: Yulehimy Martinez
 int printMetod(int &metod);
 
 //Encargado: Abril Flores
-void cifrcesar(string phrase, int recorrido, bool minusk, int letra);
+void cifrcesar(const string &cifrado,int &contD, int &contC);
 
 //Encargado: Alef Luna
-void codeMorse(const string &cifrado);
+void codeMorse(const string &cifrado,int &contD, int &contC);
 
 //Encargado: Yulehimy Martinez
-void metTranspo(string mensaje, string cifrado);
+void metTranspo(const string &cifrado,int &contD, int &contC);
 
 //Encargado: Gabriel Ibarra
+void codeA1Z26(const string &cifrado,int &contD, int &contC);
 string cifrarA1Z26(const string& txt);
 string descifrarA1Z26(const string& code);
 
 //Encargado: Abril Flores
-void cifratbash (string palabra, string cifrado, bool minusc, int &contC, int &contD, string s);
+void cifratbash (const string &cifrado,int &contD, int &contC);
 
 }
 
