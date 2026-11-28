@@ -9,49 +9,31 @@
 using namespace std;
 using namespace cyph3r;
 
-//ENUMS PARA SWITCHS DE MENU
-enum OpcMenu {infoMetod = 1, cifradoDescifrado, salir};
-enum Cifrados {cesar = 1,codMorse,traspo,a1z26,atbash,atras};
-
 int main() {
+    //ENUMS PARA SWITCHS DE MENU
+    enum OpcMenu {infoMetod = 1, cifradoDescifrado, salir};
+    enum Cifrados {cesar = 1,codMorse,traspo,a1z26,atbash,atras};
 
     // VARIABLES PARA MENU Y OPCIONES DE MENU
     string user = "0";
     int usuario = 0;
+
     char exit = 'n';
     string exitUser = "0";
+
     int info = 0;
     string infoUser = "0";
+
     int metod = 0;
     string metodos = "0";
+
     string cifrado = "0";
-    string repetir = "0";
+    //string repetir = "0";
 
-    //VARIABLES CESAR
-    string phrase = " ";
-    int recorrido = 0;
-    bool minusk = 1;
-    int letra;
-
-
-    // VARIABLES PARA CIFRADO Y DESCIFRADO DE ATBASH
-    string palabra;
-    string s = "s";
-     // Funciona para elegir cual funcion
-    bool minusc = 0;
-
-    // VARIABLES PARA CIFRADO Y DESCIFRADO DE A1Z26
-    int opc = 0;
-    bool avnzr = true; // Variable booleana para controlar cuando salir del Cifrado A1Z26
     int contC = 0;
     int contD = 0;
-    bool conf = 0;
-    string entr;
 
-    //VARIABLES PARA CIFRADO Y DESCIFRADO POR TRANSPOSCISIÓN
-    string word;
-    string frase;
-    vector <string>lista;
+    string rep;
 
     do {
         // MENU DE INICIO
@@ -61,54 +43,41 @@ int main() {
         //Opciones del menu
         switch(menu){
             case infoMetod:{
-                cout << " " << endl;
-                cout << "Metodos de cifrado en el programa" << endl;
-                cout << "1. Cifrado Cesar" << endl;
-                cout << "2. Codigo Morse" << endl;
-                cout << "3. Cifrado por Transposicion" << endl;
-                cout << "4. Cifrado A1Z26" << endl;
-                cout << "5. Cifrado Atbash" << endl;
-                cout << "6. Atras" << endl;
-                cout << "Seleccione la opcion que desea visualizar: ";
+                cyph3r::printDispMetod();
                 getline(cin,infoUser);
                 while(infoUser != "1" && infoUser != "2" && infoUser != "3" && infoUser != "4" && infoUser != "5" && infoUser != "6"){
-                    cout << "Dato invalido. Ingrese nuevamente: ";
+                    cout << "Entrada invalida. Ingrese nuevamente: ";
                     getline(cin, infoUser);
                 }
                 info = stoi(infoUser);
                 Cifrados infoMetodos = static_cast<Cifrados>(info);
-                cout << " " << endl;
+                cout << endl;
+                int met = 0;
                 switch(infoMetodos){
                     case cesar:
-                        cout << "Info sobre cifrado cesar" << endl;
-                        cout << endl << "Presione enter para regresar al menu: ";
-                        cin.get();
+                        met = 1;
+                        cyph3r::printInfo(met);
                         break;
                     case codMorse:
-                        cout << "Info sobre codigo morse" << endl;
-                        cout << endl << "Presione enter para regresar al menu: ";
-                        cin.get();
+                        met = 2;
+                        cyph3r::printInfo(met);
                         break;
                     case traspo:
-                        cout << "Info sobre cifrado por transposicion" << endl;
-                        cout << endl << "Presione enter para regresar al menu: ";
-                        cin.get();
+                        met = 3;
+                        cyph3r::printInfo(met);
                         break;
                     case a1z26:
-                        cout << "Info sobre cifrado A1Z26" << endl;
-                        cout << endl << "Presione enter para regresar al menu: ";
-                        cin.get();
+                        met = 4;
+                        cyph3r::printInfo(met);
                         break;
                     case atbash:
-                        cout << "Info sobre cifrado Atbash" << endl;
-                        cout << endl << "Presione enter para regresar al menu: ";
-                        cin.get();
+                        met = 5;
+                        cyph3r::printInfo(met);
                         break;
                     case atras:
                         break;
-                }}
-                break;
-
+                }
+                break;}
             case cifradoDescifrado:{
                 cout << "Deseas cifrar (1) o descifrar (0)? ";
                 getline(cin, cifrado);
@@ -117,73 +86,29 @@ int main() {
                     cout << "Dato invalido. Ingresa 1 para cifrar o 0 para descifrar: ";
                     getline(cin, cifrado);
                 }
+
                 cyph3r::printMetod(metod);
                 Cifrados cifrados = static_cast<Cifrados>(metod);
 
                 switch(cifrados){
                     case cesar:
-                        if (cifrado == "1") {
-                            cyph3r::cifrcesar(phrase, recorrido, minusk, letra);
-                        }
-                        else {
-
-                        cout << "Trabajando en ello :)" << endl;
-                        }
+                        cyph3r::cifrcesar(cifrado, contD, contC);
                         break;
                     case codMorse:
-                        cyph3r::codeMorse(cifrado);
+                        cyph3r::codeMorse(cifrado, contD, contC);
                         break;
                     case traspo:{
-                        string repetir;
-                        do{
-                            cout << " " << endl;
-                            cout << "---Cifrado y descifrado por transposicion---" << endl;
-                            cout <<"Escribe una palabra o frase:";
-                            getline(cin,frase);//lee todo
-                            cyph3r::metTranspo(frase,cifrado);
-                            cout << "\n¿Quiere volver a cifrar o descifrar? (s/n): ";
-                            getline(cin,repetir);
-
-
-                        }while(repetir == "s" || repetir == "S");
-
-                        break;}
+                       cyph3r::metTranspo(cifrado, contD, contC);
+                       break;}
                     case a1z26:
-                        avnzr = true; // Reiniciamos para que funcione si vuelven a entrar
-                        // El bucle se repite mientras 'avnzr' sea 'true'
-                        while (avnzr == true) {
-                           if (cifrado == "1"){
-                                cout << "Introduce el texto a cifrar: " << endl;
-                                getline(cin, entr); // Lee toda la linea incluyendo espacios
-                                string cypher = cyph3r::cifrarA1Z26(entr); // Llamamos a nuestra funcion de cifrado
-                                cout << endl << "Resultado cifrado:" << endl << cypher << endl;
-                                contC++;
-                        }
-                            else {
-                                    cout << "Introduce el codigo cifrado (numeros separados por espacios):" << endl;
-                                    getline(cin, entr); // Lee toda la linea incluyendo espacios
-                                    string decypher = cyph3r::descifrarA1Z26(entr); // Llamamos a nuestra funcion de descifrado
-                                    cout << endl << "Resultado descifrado:" << endl << decypher << endl;
-                                    contD++;
-                            }
-                            cout << " " << endl;
-                            cout << "Si desea volvera cifrar en este método presione s, sino cualquier otra tecla: " ;
-                            getline(cin, repetir);
-                            if (repetir != "s") {
-                                avnzr = false;
-                            }
-                                }
-                            break;
-
-                    case atbash: { // Atbash actualizado correctamente
-                        cyph3r::cifratbash(palabra,cifrado,minusc,contC,contD,s);
+                        cyph3r::codeA1Z26(cifrado, contD, contC);
+                    case atbash: {
+                        cyph3r::cifratbash(cifrado, contD, contC);
                         break;}
                     case atras:
                         break;
                 }
-
                 break;}
-
             case salir: // Salir
                 cout << "Seguro que desea salir (si = s / no = n): ";
                 getline(cin,exitUser);
@@ -197,7 +122,7 @@ int main() {
                     cout << "Total: " << contC + contD << endl;
                     cout << "Hasta nunca :D";
                     return 0;
-                } else if(exitUser == "n") {
+                }else if(exitUser == "n") {
                     user = "0";
                     cout << endl;
                 }
