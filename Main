@@ -1,59 +1,48 @@
-#include <iostream> // Permite usar std::cin y std::coutpara la consola (entrada y salida)
-#include <string> // Permite manejar cadenas de texto (std::string)
-#include <sstream> // Permite tratar un texto como un flujo (stream) para separar letras o numeros por espacios
-#include <cctype> // Contiene funciones utiles para verificar caracteres, como isalpha() (si es letra) o isdigit() (si es numero)
-#include <algorithm>
-#include <vector>
+#include <iostream>
+#include <string>
 #include "cyph3r.h"
 
 using namespace std;
 using namespace cyph3r;
 
 int main() {
-    //ENUMS PARA SWITCHS DE MENU
-    enum OpcMenu {infoMetod = 1, cifradoDescifrado, salir};
-    enum Cifrados {cesar = 1,codMorse,traspo,a1z26,atbash,atras};
+    // Enums para switches de menú y métodos
+    enum OpcMenu { infoMetod = 1, cifradoDescifrado, salir };
+    enum Cifrados { cesar = 1, codMorse, traspo, a1z26, atbash, atras };
 
-    // VARIABLES PARA MENU Y OPCIONES DE MENU
+    // Variables para menú y opciones
     string user = "0";
     int usuario = 0;
-
-    char exit = 'n';
     string exitUser = "0";
-
     int info = 0;
     string infoUser = "0";
-
     int metod = 0;
-    string metodos = "0";
-
     string cifrado = "0";
-    //string repetir = "0";
-
     int contC = 0;
     int contD = 0;
 
-    string rep;
-
     do {
-        // MENU DE INICIO
-        cyph3r::printMenu(user,usuario);
-        OpcMenu menu = static_cast<OpcMenu>(usuario); //conversion de variable int al enum.
+        // Menú de inicio
+        cyph3r::printMenu(user, usuario);
+        OpcMenu menu = static_cast<OpcMenu>(usuario);
 
-        //Opciones del menu
-        switch(menu){
-            case infoMetod:{
+        switch (menu) {
+            case infoMetod: {
                 cyph3r::printDispMetod();
-                getline(cin,infoUser);
-                while(infoUser != "1" && infoUser != "2" && infoUser != "3" && infoUser != "4" && infoUser != "5" && infoUser != "6"){
+                getline(cin, infoUser);
+
+                while (infoUser != "1" && infoUser != "2" && infoUser != "3" &&
+                       infoUser != "4" && infoUser != "5" && infoUser != "6") {
                     cout << "Entrada invalida. Ingrese nuevamente: ";
                     getline(cin, infoUser);
                 }
+
                 info = stoi(infoUser);
                 Cifrados infoMetodos = static_cast<Cifrados>(info);
                 cout << endl;
+
                 int met = 0;
-                switch(infoMetodos){
+                switch (infoMetodos) {
                     case cesar:
                         met = 1;
                         cyph3r::printInfo(met);
@@ -76,9 +65,14 @@ int main() {
                         break;
                     case atras:
                         break;
+                    default:
+                        cout << "Opcion de metodo no valida.\n";
+                        break;
                 }
-                break;}
-            case cifradoDescifrado:{
+                break;
+            }
+
+            case cifradoDescifrado: {
                 cout << "Deseas cifrar (1) o descifrar (0)? ";
                 getline(cin, cifrado);
 
@@ -90,45 +84,57 @@ int main() {
                 cyph3r::printMetod(metod);
                 Cifrados cifrados = static_cast<Cifrados>(metod);
 
-                switch(cifrados){
+                switch (cifrados) {
                     case cesar:
                         cyph3r::cifrcesar(cifrado, contD, contC);
                         break;
                     case codMorse:
                         cyph3r::codeMorse(cifrado, contD, contC);
                         break;
-                    case traspo:{
-                       cyph3r::metTranspo(cifrado, contD, contC);
-                       break;}
-                    case a1z26: {
+                    case traspo:
+                        cyph3r::metTranspo(cifrado, contD, contC);
+                        break;
+                    case a1z26:
                         cyph3r::codeA1Z26(cifrado, contD, contC);
-                        break;}
-                    case atbash: {
+                        break;
+                    case atbash:
                         cyph3r::cifratbash(cifrado, contD, contC);
-                        break;}
+                        break;
                     case atras:
                         break;
+                    default:
+                        cout << "Metodo de cifrado no reconocido.\n";
+                        break;
                 }
-                break;}
-            case salir: // Salir
-                cout << "Seguro que desea salir (si = s / no = n): ";
-                getline(cin,exitUser);
-                while(exitUser != "s" && exitUser != "n"){
+                break;
+            }
+
+            case salir: {
+                cout << "Seguro que desea salir (si = S, s / no = N, n): ";
+                getline(cin, exitUser);
+
+                while (exitUser != "s" && exitUser != "S" && exitUser != "n" && exitUser != "N") {
                     cout << "Dato invalido. Ingrese nuevamente: ";
-                    getline(cin,exitUser);
+                    getline(cin, exitUser);
                 }
-                if(exitUser == "s"){
+
+                if (exitUser == "s" || exitUser == "S") {
                     cout << "Cantidad de mensajes cifrados: " << contC << endl;
                     cout << "Descifrados: " << contD << endl;
                     cout << "Total: " << contC + contD << endl;
-                    cout << "Hasta nunca :D";
+                    cout << "Hasta nunca :D\n";
                     return 0;
-                }else if(exitUser == "n") {
+                } else {
                     user = "0";
+                    usuario = 0;
                     cout << endl;
                 }
+                break;
             }
-    } while(user != "3");
+            default:
+                break;
+        }
+    } while (user != "3");
 
     return 0;
 }
