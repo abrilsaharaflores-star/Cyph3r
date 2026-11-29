@@ -100,8 +100,9 @@ int main() {
                     case traspo:{
                        cyph3r::metTranspo(cifrado, contD, contC);
                        break;}
-                    case a1z26:
+                    case a1z26: {
                         cyph3r::codeA1Z26(cifrado, contD, contC);
+                        break;}
                     case atbash: {
                         cyph3r::cifratbash(cifrado, contD, contC);
                         break;}
