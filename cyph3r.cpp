@@ -159,7 +159,7 @@ int cyph3r::printMetod(int &metod){
     return metod;
 }
 
-void cyph3r::cifrcesar(const string &cifrado, int &contC, int &contD){ //CAMBIO: reacomodo de variables y entrada de datos. ADD func descifrar
+void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO: reacomodo de variables y entrada de datos. ADD func descifrar
     string rep = "s"; //CAMBIO: solicitud de repeticion
     while(rep == "s"){
         if(cifrado == "1"){
@@ -337,7 +337,7 @@ void cyph3r::cifrcesar(const string &cifrado, int &contC, int &contD){ //CAMBIO:
     }
 }
 
-void cyph3r::codeMorse(const string &cifrado, int &contC, int &contD){ //CAMBIO
+void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
     string morse[26];
     morse[0]=".-"; morse[1]="-..."; morse[2]="-.-."; morse[3]="-.."; morse[4]=".";
     morse[5]="..-."; morse[6]="--."; morse[7]="...."; morse[8]=".."; morse[9]=".---";
@@ -462,7 +462,7 @@ void cyph3r::codeMorse(const string &cifrado, int &contC, int &contD){ //CAMBIO
     }
 }
 
-void cyph3r::metTranspo(const string &cifrado, int &contC, int &contD){ //CAMBIO: reacomodo de variables. Dato de entrada.
+void cyph3r::metTranspo(const string &cifrado, int &contD, int &contC){ //CAMBIO: reacomodo de variables. Dato de entrada.
     string word;
     string frase;
     vector <string>lista;
@@ -512,9 +512,10 @@ void cyph3r::metTranspo(const string &cifrado, int &contC, int &contD){ //CAMBIO
     }
 }
 
-void cyph3r::codeA1Z26(const string &cifrado, int &contC, int &contD){ //NUEVA FUNC: (incluye las 2 de abajo)
+void cyph3r::codeA1Z26(const string &cifrado, int &contD, int &contC){ //NUEVA FUNC: (incluye las 2 de abajo)
     string entr;
-    string rep;
+    string rep = "s";
+    cout << "---Cifrado y descifrado A1Z26---" << endl;
     // El bucle se repite mientras 'avnzr' sea 'true'
     while (rep == "s"){
     if(cifrado == "1"){
@@ -645,7 +646,7 @@ string cyph3r::descifrarA1Z26(const string& code){
     return result;
 }
 
-void cyph3r::cifratbash(const string &cifrado, int &contC, int &contD){ //CAMBIO
+void cyph3r::cifratbash(const string &cifrado, int &contD, int &contC){ //CAMBIO
     bool minusc = true;
     bool vacio = true;
     string palabra;
