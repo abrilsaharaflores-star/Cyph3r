@@ -570,7 +570,7 @@ string cyph3r::cifrarA1Z26(const string& txt){
     string result = ""; // Aqui guardamos el resultado final cifrado
 
     // Recorremos cada letra del texto recibido usando el indice i
-    for (size_t i = 0; i < txt.length(); ++i) {
+    for (int i = 0; i < txt.length(); ++i) {
         char c = txt[i]; // 'c' es el caracter actual que estamos analizando
 
         // Si es una lera (mayuscula o minuscula)
@@ -599,47 +599,41 @@ string cyph3r::cifrarA1Z26(const string& txt){
     return result;
 }
 
-string cyph3r::descifrarA1Z26(const string& code){
-
+string cyph3r::descifrarA1Z26(const string& code) {
     string result = "";
-    // std::stringstream nos permite partir la cadena de texto usando los espacios como separadores
     stringstream ss(code);
     string token;
 
-    // Leemos elemento por elemento (token por token) separado por espacios
     while (ss >> token) {
-        // Si el token es nuestra etiqueta de numero protegido para descifrarlo de forma segura
-        if (token.rfind("[num:", 0) == 0) {
-            char dig = token[5]; // Extraemos el numero original que se estaba guardando adentro
-            result += dig;
-
-        // Si es un numero cifrado normal
+        // Verifica formato mínimo "[num:X]" con dígito en índice 5 y cierre ']' en índice 6
+        if (token.rfind("[num:", 0) == 0 && token.size() >= 7 &&
+            isdigit(static_cast<unsigned char>(token[5])) && token[6] == ']') {
+            result += token[5];
         } else {
             bool esNum = true;
-            for (char c : token) {
+            for (unsigned char c : token) {
                 if (!isdigit(c)) {
-                    esNum = false; // Comprobamos que todos los caracteres del token sean numeros
+                    esNum = false;
                     break;
                 }
             }
 
             if (esNum) {
-                int num = stoi(token); // Convertimos el exto a numero entero (por ejemplo: "12" a 12)
-
-                // Si esta en el rago de del abecedario (1 al 26)
-                if (num >= 1 && num <= 26) {
-                    // Convertimos el numero de vuelta a letra sumandoselo a 'A'
-                    result += (char)('A' + num - 1);
-                } else {
-                    result += token; // Si esta fuera del rango, pasa igual
-                }
-            } else {
-                // Si es un simbolo suelto pasa igual, si es un guion bajo imprimir un espacio
-                if (token == "_") {
-                    result += " ";
-                } else {
+                try {
+                    int num = stoi(token);
+                    if (num >= 1 && num <= 26) {
+                        result += static_cast<char>('A' + num - 1);
+                    } else {
+                        result += token;
+                    }
+                } catch (...) {
+                    // Si el número excede el rango de int, no tumba el programa
                     result += token;
                 }
+            } else if (token == "_") {
+                result += " ";
+            } else {
+                result += token;
             }
         }
     }
