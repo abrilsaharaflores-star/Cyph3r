@@ -73,7 +73,7 @@ int main() {
             }
 
             case cifradoDescifrado: {
-                cout << "Deseas cifrar (1) o descifrar (0)? ";
+                cout << "\nDeseas cifrar (1) o descifrar (0)? ";
                 getline(cin, cifrado);
 
                 while (cifrado != "1" && cifrado != "0") {
