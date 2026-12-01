@@ -9,7 +9,7 @@ using namespace std;
 
 int cyph3r::printMenu(string &user, int &usuario){
     cout << " " << endl;
-    cout << "--- CYPH3R (programa de cifrado y descifrado de mensajes) ---" << endl;
+    cout << "--- CYPH3R (programa de cifrado y descifrado de mensajes) ---\n" << endl;
     cout << "Menu" << endl;
     cout << "1. Informacion sobre los metodos de cifrado" << endl;
     cout << "2. Cifrar/Descifrar mensaje" << endl;
@@ -41,7 +41,7 @@ void cyph3r::printDispMetod(){
 }
 
 void cyph3r::printMsjRep(const string &cifrado, string &rep){ //NUEVA FUNC: imprime la solicitud de volver a cifrar/descifrar
-    cout << "\nSi desea seguir ";
+    cout << "\n\nSi desea seguir ";
     if(cifrado == "1"){
         cout << "cifrando ";
     }else{
@@ -50,7 +50,7 @@ void cyph3r::printMsjRep(const string &cifrado, string &rep){ //NUEVA FUNC: impr
     cout << "ingrese (s) sino ingrese (n): ";
     getline(cin,rep);
     while(rep != "s" && rep != "n"){
-        cout << "Entrada invalida. Ingrese nuevamente: ";
+        cout << "Entrada invalida o con espacios extra. Ingrese nuevamente: ";
         getline(cin,rep);
     }
 }
@@ -59,17 +59,19 @@ void cyph3r::printInfo(const int &met){
     string stop;
     switch(met){
         case 1:{
-            cout << "El cifrado Cesar es uno de los metodos de criptografia más antiguos y sencillos.\n";
+            cout << "CIFRADO CESAR" << endl;
+            cout << "El cifrado Cesar es uno de los metodos de criptografia mas antiguos y sencillos.\n";
             cout << "Consiste en un cifrado por sustitucion en el que cada letra del texto original se reemplaza\n";
             cout << "por otra que se encuentra un numero fijo de posiciones mas adelante en el alfabeto." << endl;
             cout << "Debe su nombre a Julio Cesar, quien lo utilizaba para proteger sus comunicaciones militares\n";
             cout << "usando un desplazamiento de 3 posiciones (por ejemplo, la A pasa a ser D, y la B pasa a ser E).\n";
             cout << "\nEjemplo: con un desplazamiento de 3 posiciones";
-            cout << "\nMensaje: hola mundo" << endl << "Cifrado: krod pxqgr";
+            cout << "\nMensaje: hola mundo" << endl << "Cifrado: krod pxqgr" << endl;
             cout << endl << "Presione enter para regresar al menu: ";
             getline(cin,stop);
             break;}
         case 2:{
+            cout << "CODIGO MORSE" << endl;
             cout << "El codigo Morse es un sistema de comunicacion desarrollado en la decada de 1830\n";
             cout << "por Samuel Morse y Alfred Vail para facilitar la transmision de mensajes a\n";
             cout << "traves del telegrafo electrico, utilizando combinaciones de puntos y rayas\n";
@@ -91,12 +93,13 @@ void cyph3r::printInfo(const int &met){
             cout << "Raya: -\n";
             cout << "Separacion: Las letras de una misma palabra se separan con un espacio, y las\n";
             cout << "palabras con una barra (/).\n\n";
-            cout << "Ejemplo:[";
-            cout << ".... --- .-.. .- / -- ..- -. -.. ---]\n";
+            cout << "Ejemplo: hola mundo" << endl;
+            cout << "Cifrado: [.... --- .-.. .- / -- ..- -. -.. ---]\n" << endl;
             cout << endl << "Presione enter para regresar al menu: ";
             getline(cin,stop);
             break;}
         case 3:{
+            cout << "CIFRADO POR TRANSPOSICION" << endl;
             cout << "El cifrado por transposicion es un metodo criptografico en el que las letras\n";
             cout << "del mensaje original se reordenan cambiando su posicion dentro del texto segun\n";
             cout << "una regla determinada.\n\n";
@@ -104,13 +107,13 @@ void cyph3r::printInfo(const int &met){
             cout << "por palabra. Se toma cada palabra de forma individual y se invierte el orden de\n";
             cout << "sus caracteres (la ultima letra pasa a ser la primera, la penultima la segunda,\n";
             cout << "y asi sucesivamente), conservando los espacios entre palabras.\n\n";
-            cout << "Ejemplo:\n";
-            cout << "Mensaje: hola mundo\n";
+            cout << "Ejemplo: hola mundo\n";
             cout << "Cifrado: aloh odnum\n";
             cout << endl << "Presione enter para regresar al menu: ";
             getline(cin,stop);
             break;}
         case 4:{
+            cout << "CIFRADO A1Z26" << endl;
             cout << "El Cifrado A1Z26 es un cifrado por sustitucion simple en el que cada letra del\n";
             cout << "alfabeto se reemplaza por el numero de su posicion, empezando con A = 1, B = 2,\n";
             cout << "hasta Z = 26. El nombre especifico \"A1Z26\" es moderno y descriptivo: resume\n";
@@ -120,26 +123,25 @@ void cyph3r::printInfo(const int &met){
             cout << "usar separadores (guiones, espacios o comas) para no confundir numeros de un\n";
             cout << "digito con los de dos. Por el otro lado, para descodificar se convierte cada\n";
             cout << "numero de vuelta en la letra que ocupa esa posicion.\n\n";
-            cout << "Ejemplo:\n";
-            cout << "Mensaje: hola mundo\n";
-            cout << "Cifrado: 8-15-12-1 13-21-14-4-15\n";
-            cout << endl << "Presione enter para regresar al menu: ";
+            cout << "Ejemplo: hola mundo\n";
+            cout << "Cifrado: 8-15-12-1 _ 13-21-14-4-15\n" << endl;
+            cout << "Presione enter para regresar al menu: ";
             getline(cin,stop);
             break;}
         case 5:{
+            cout << "CIFRADO ATBASH" << endl;
             cout << "El Cifrado Atbash es un cifrado de sustitucion simple que es uno de los sistemas\n";
             cout << "criptograficos mas antiguos conocidos. Reemplaza cada letra del alfabeto con su\n";
             cout << "reverso, lo que significa que la primera letra se convierte en la ultima, la\n";
             cout << "segunda en la penultima, y asi sucesivamente. El Cifrado Atbash es relativamente\n";
             cout << "facil de entender e implementar, lo que lo convierte en una tecnica de\n";
             cout << "encriptacion historica fascinante.\n\n";
-            cout << "- En el Cifrado Atbash, cada letra en el texto original se sustituye por su\n";
-            cout << "  reverso del alfabeto. Por ejemplo, la letra \"A\" se convierte en \"Z\", \"B\" se\n";
-            cout << "  convierte en \"Y\", y asi sucesivamente.\n\n";
-            cout << "Ejemplo:\n";
-            cout << "Mensaje: hola mundo\n";
-            cout << "Cifrado: sloz nfmwl\n";
-            cout << endl << "Presione enter para regresar al menu: ";
+            cout << "En el Cifrado Atbash, cada letra en el texto original se sustituye por su\n";
+            cout << "reverso del alfabeto. Por ejemplo, la letra \"A\" se convierte en \"Z\", \"B\" se\n";
+            cout << "convierte en \"Y\", y asi sucesivamente.\n\n";
+            cout << "Ejemplo: hola mundo\n";
+            cout << "Cifrado: sloz nfmwl\n" << endl;
+            cout << "Presione enter para regresar al menu: ";
             getline(cin,stop);
             break;}
     }
@@ -161,6 +163,17 @@ int cyph3r::printMetod(int &metod){
 
 void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO: reacomodo de variables y entrada de datos. ADD func descifrar
     string rep = "s"; //CAMBIO: solicitud de repeticion
+    if(cifrado == "1"){
+        cout << "\n---- Cifrado Cesar ----" << endl;
+    } else {
+        cout << "\n---- Descifrado Cesar ----" << endl;
+    }
+    cout << "Instrucciones de uso: " << endl;
+    cout << "- Escriba el mensaje en minusculas, sin acentos" << endl;
+    cout << "- Solo se acepta el alfabeto latino ingles" << endl;
+    cout << "- No se procesan numeros ni caracteres especiales" << endl;
+    cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+
     while(rep == "s"){
         if(cifrado == "1"){
         string phrase;
@@ -170,10 +183,12 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
         bool minusk = true;
         bool vacio = true;
         int letra;
-        cout << "Ingrese mensaje a cifrar en minusculas: ";
+
+        cout << "Ingrese mensaje a cifrar: ";
 
         do {
             getline(cin,phrase);
+
             minusk = true;
             vacio = true;
             //Se recorre todo el string mediante indices, para corroborar que solo se ingresaron minusculas
@@ -189,9 +204,9 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
             }
 
             if(minusk == false){
-                cout << "Entrada invalida. Solo se aceptan letras minusculas: "; // Solicita nuevamente el mensaje
+                cout << "Entrada invalida. Ingrese el mensaje nuevamente: "; // Solicita nuevamente el mensaje
             } else if(vacio == true){
-                cout << "Entrada vacia. Ingrese el mensaje nuevamente: " << endl; // Solicita nuevamente el mensaje
+                cout << "Entrada vacia. Ingrese el mensaje nuevamente: "; // Solicita nuevamente el mensaje
             }
       }while(minusk == false || vacio == true);
 
@@ -225,6 +240,7 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
 
         rec = stoi(recorrido);
 
+        cout << "\nMensaje cifrado: ";
         for(int i = 0; i < phrase.size(); i ++) {
             if(phrase[i] != ' ') {
                 letra = phrase[i] + rec;
@@ -236,7 +252,6 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
             }
             cout << phrase[i];
         }
-        cout << endl;
         contC++;
     }else {
         string phrase = "";      // Almacena el mensaje cifrado ingresado por el usuario
@@ -244,8 +259,7 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
         bool minusk = true;      // Valida que solo haya letras minusculas y espacios
         bool vacio = true;
 
-        cout << "\n--- Descifrado Cesar ---" << endl;
-        cout << "Ingrese mensaje a descifrar en minusculas: ";
+        cout << "Ingrese mensaje a descifrar: ";
         do {
             getline(cin, phrase);
             minusk = true;
@@ -269,7 +283,7 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
         }while(minusk == false || vacio == true);
 
         // Pregunta si conoce el desplazamiento exacto o si prefiere probar todas las claves
-        cout << "¿Conoce el numero de desplazamiento (1 a 25)? (s/n): ";
+        cout << "Conoce el numero de desplazamiento (1 a 25)? (s/n): ";
         getline(cin, conoceClave);
 
         while(conoceClave != "s" && conoceClave != "n") {
@@ -314,7 +328,7 @@ void cyph3r::cifrcesar(const string &cifrado, int &contD, int &contC){ //CAMBIO:
                 }
             }
 
-            cout << "Mensaje descifrado: " << resultado << endl;
+            cout << "\nMensaje descifrado: " << resultado;
         } else {
             // Si no conoce la clave, prueba los 25 desplazamientos posibles (fuerza bruta)
             cout << "\nProbando todos los desplazamientos posibles (1 a 25):" << endl;
@@ -354,6 +368,27 @@ void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
     }
 
     string rep = "s";
+
+    if(cifrado == "1"){
+        cout << "\n---- Codigo Morse (cifrado) ----" << endl;
+        cout << "Instrucciones: " << endl;
+        cout << "- Escriba el mensaje en minusculas, sin acentos" << endl;
+        cout << "- Solo se acepta el alfabeto latino ingles." << endl;
+        cout << "- No se procesan numeros ni caracteres especiales" << endl;
+        cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+    } else {
+        cout << "\n---- Codigo Morse (descifrado) ----" << endl;
+        cout << "Instrucciones: " << endl;
+        cout << "- Escriba el mensaje utilizando la representacion respectiva de las letras en codigo morse." << endl;
+        cout << "- Si coloca puntos y guiones que no representan ninguna letra, se marcara como mensaje invalido." << endl;
+        cout << "- Coloque espacios entre las representaciones de cada letra." << endl;
+        cout << "- Coloque / dejando espacio antes y despues para separar palabras." << endl;
+        cout << "- Cuide la colocacion correcta de los espacios. Un espacio mal colocado marca el mensaje como invalido." << endl;
+        cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+        cout << "Ejemplo: hola mundo" << endl << "[.... --- .-.. .- / -- ..- -. -.. ---]" << endl;
+    }
+
+
     while(rep == "s"){
         if(cifrado == "1"){
             string msj;
@@ -361,10 +396,6 @@ void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
             char letra;
             bool pass = false;
             bool emp = true;
-            cout << "-----CODIGO MORSE------" << endl;
-            cout << "INSTRUCCIONES" << endl;
-            cout << "Escriba el texto que desee cifrar utilizando solo minusculas. " << endl;
-            cout << "No se aceptan acentos simbolos o cualquier otro signo de puntuacion." << endl;
             cout << "Ingrese mensaje a cifrar: ";
             getline(cin,msj);
             while(pass == false || emp == true){
@@ -396,7 +427,7 @@ void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
                     texto = texto + morse[msj[i] - 'a'] + " ";
                 }
 }
-            cout << "Mensaje cifrado: " << texto;
+            cout << "\nMensaje cifrado: " << texto;
             contC++;
         } else {
             string tken;
@@ -405,11 +436,6 @@ void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
             string temp;
             bool invalid = true;
 
-            cout << "CODIGO MORSE" << endl;
-            cout << "INSTRUCCIONES" << endl;
-            cout << "Escriba el mensaje cifrado en Codigo Morse. " << endl;
-            cout << "Recuerde dejar espacio entre cada letra y use ( / ) entre cada palabra" << endl;
-            cout << "Ejemplo: hola mundo" << endl << "[.... --- .-.. .- / -- ..- -. -.. ---]" << endl;
             cout << "Ingrese mensaje a descifrar: ";
             getline(cin,temp);
 
@@ -452,7 +478,7 @@ void cyph3r::codeMorse(const string &cifrado, int &contD, int &contC){ //CAMBIO
                 }
             }
 
-            cout << "Mensaje descifrado: ";
+            cout << "\nMensaje descifrado: ";
             for(int i = 0; i < msjD.size(); i++){
                 cout << msjD[i];
             }
@@ -469,7 +495,16 @@ void cyph3r::metTranspo(const string &cifrado, int &contD, int &contC){ //CAMBIO
     string rep = "s";
 
     cout << endl;
-    cout << "---Cifrado y descifrado por transposicion---" << endl;
+    if(cifrado == "1"){
+        cout << "---- Cifrado por Transposicion ----" << endl;
+    } else {
+        cout << "---- Descifrado por Transposicion ----" << endl;
+    }
+
+    cout << "Instrucciones de uso: " << endl;
+    cout << "- Este cifrado acepta letras (mayusculas y minusculas), numeros, simbolos y caracteres especiales." << endl;
+    cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+
     while(rep == "s"){
         do {
             cout << "Ingrese mensaje a ";
@@ -515,13 +550,34 @@ void cyph3r::metTranspo(const string &cifrado, int &contD, int &contC){ //CAMBIO
 void cyph3r::codeA1Z26(const string &cifrado, int &contD, int &contC){ //NUEVA FUNC: (incluye las 2 de abajo)
     string entr;
     string rep = "s";
-    cout << "---Cifrado y descifrado A1Z26---" << endl;
+
+    if(cifrado == "1"){
+        cout << "\n---- Cifrado A1Z26 ----" << endl;
+        cout << "Instrucciones de uso: " << endl;
+        cout << "- El objetivo del cifrado es procesar unicamente letras (mayusculas y minusculas)" << endl;
+        cout << "- Si ingresa numeros, estos se procesaran como digitos y encapsularan en [num:]" << endl;
+        cout << "- Si ingresa simbolos o caracteres especiales, estos se mantendran" << endl;
+        cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+    } else {
+        cout << "\n---- Descifrado A1Z26 ----" << endl;
+        cout << "Instrucciones de uso: " << endl;
+        cout << "- El objetivo del cifrado es procesar numeros validos (1-26) para descifrarlos." << endl;
+        cout << "- Si se ingresa un numero fuera de este rango, se mantendra el numero tal cual." << endl;
+        cout << "- Si se ingresa un numero encapsulado en [num:] se mantendra tal cual, incluso si hay letras dentro" << endl;
+        cout << "- Si se ingresan simbolos, letras o caracteres especiales, estos se mantendran tal cual." << endl;
+        cout << "- Los numeros que representan cada letra se separan por espacio." << endl;
+        cout << "- Las palabras se separan con ' _ ' dejando espacio antes y despues." << endl;
+        cout << "- Cuide la colocacion de los espacios, de otra forma el mensaje no se procesara correctamente." << endl;
+        cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+        cout << "Ejemplo: 8 15 12 1 _ 13 21 14 4 15" << endl << "Descifrado: HOLA MUNDO\n" << endl;
+    }
+
     // El bucle se repite mientras 'avnzr' sea 'true'
     while (rep == "s"){
     if(cifrado == "1"){
         string txt;
         bool vacio = true;
-        cout << "Introduce el texto a cifrar: " << endl;
+        cout << "Introduce el texto a cifrar: ";
         do{
             getline(cin, entr); // Lee toda la linea incluyendo espacios
             vacio = true;
@@ -537,11 +593,11 @@ void cyph3r::codeA1Z26(const string &cifrado, int &contD, int &contC){ //NUEVA F
         }while(vacio == true);
 
         string cypher = cyph3r::cifrarA1Z26(entr); // Llamamos a nuestra funcion de cifrado
-        cout << endl << "Resultado cifrado:" << endl << cypher << endl;
+        cout << endl << "Resultado cifrado: " << endl << cypher;
         contC++;
         }else {
             string code;
-            cout << "Introduce el codigo cifrado (numeros separados por espacios):" << endl;
+            cout << "Introduce el codigo cifrado:";
             bool vacio = true;
             do{
                 getline(cin, entr); // Lee toda la linea incluyendo espacios
@@ -558,7 +614,7 @@ void cyph3r::codeA1Z26(const string &cifrado, int &contD, int &contC){ //NUEVA F
             }while(vacio == true);
 
             string decypher = cyph3r::descifrarA1Z26(entr); // Llamamos a nuestra funcion de descifrado
-            cout << endl << "Resultado descifrado:" << endl << decypher << endl;
+            cout << endl << "Resultado descifrado: " << decypher;
             contD++;
         }
         cout << " " << endl;
@@ -570,7 +626,7 @@ string cyph3r::cifrarA1Z26(const string& txt){
     string result = ""; // Aqui guardamos el resultado final cifrado
 
     // Recorremos cada letra del texto recibido usando el indice i
-    for (int i = 0; i < txt.length(); ++i) {
+    for (size_t i = 0; i < txt.length(); ++i) {
         char c = txt[i]; // 'c' es el caracter actual que estamos analizando
 
         // Si es una lera (mayuscula o minuscula)
@@ -585,21 +641,20 @@ string cyph3r::cifrarA1Z26(const string& txt){
             result += to_string(num) + " ";
 
         // Si es un numero (digito) lo protegemos con la etiqueta [num: ]
-        } else if (isdigit(c)) {
+        }else if (isdigit(c)) {
             result += "[num:" + string(1, c) + "] ";
 
         // Si es un espacio o un simbolo especial se queda igual
+        } else if (c == ' '){
+            result += "_ ";
         } else {
-            result += c;
-            if (c != ' ') {
-                result += " "; // Devolvemos la cadena cifrada completa
-            }
+            result += c + " ";
         }
     }
     return result;
 }
 
-string cyph3r::descifrarA1Z26(const string& code) {
+string cyph3r::descifrarA1Z26(const string& code){
     string result = "";
     stringstream ss(code);
     string token;
@@ -619,41 +674,51 @@ string cyph3r::descifrarA1Z26(const string& code) {
             }
 
             if (esNum) {
-                try {
-                    int num = stoi(token);
-                    if (num >= 1 && num <= 26) {
-                        result += static_cast<char>('A' + num - 1);
-                    } else {
+                    try {
+                        int num = stoi(token);
+                        if (num >= 1 && num <= 26) {
+                            result += static_cast<char>('A' + num - 1);
+                        } else {
+                            result += token;
+                        }
+                    } catch (...) {
+                        // Si el número excede el rango de int, no tumba el programa
                         result += token;
                     }
-                } catch (...) {
-                    // Si el número excede el rango de int, no tumba el programa
+                } else if (token == "_") {
+                    result += " ";
+                } else {
                     result += token;
                 }
-            } else if (token == "_") {
-                result += " ";
-            } else {
-                result += token;
             }
         }
-    }
     return result;
 }
+
 
 void cyph3r::cifratbash(const string &cifrado, int &contD, int &contC){ //CAMBIO
     bool minusc = true;
     bool vacio = true;
     string palabra;
-    //Se evalua que todos los caracteres del string palabra sean minusculas
-    cout << endl;
-    cout << "---Cifrado y Descifrado Atbash---" << endl;
+
+    if(cifrado == "1"){
+        cout << "---- Cifrado Atbash ----" << endl;
+    } else {
+        cout << "---- Descifrado Atbash ----" << endl;
+    }
+
+    cout << "Instrucciones de uso: " << endl;
+    cout << "- Ingrese mensaje con letras minusculas." << endl;
+    cout << "- No se acepatan letras mayusculas, numeros, simbolos o caracteres especiales." << endl;
+    cout << "- No podra salir del programa hasta ingresar un mensaje valido para ser procesado\n" << endl;
+
     string rep = "s";
     // Se utiliza para imprimir, si "cifrar" o "descifrar", segun el metodo ingresado por el usuario
     while(rep == "s"){
         if(cifrado == "1"){
-            cout << "Ingrese mensaje a cifrar en minusculas: ";
+            cout << "Ingrese mensaje a cifrar: ";
         }else{
-            cout << "Ingrese mensaje a descifrar en minusculas: ";
+            cout << "Ingrese mensaje a descifrar: ";
         }
         do{
             getline(cin, palabra);
@@ -673,9 +738,9 @@ void cyph3r::cifratbash(const string &cifrado, int &contD, int &contC){ //CAMBIO
             }
 
             if(minusc == false){
-                cout << "Ingrese un mensaje en minusculas: ";
+                cout << "Entrada invalida. Ingrese un mensaje valido: ";
             }else if(vacio == true){
-                cout << "Entrada vacia. Ingrese nuevamente: ";
+                cout << "Entrada vacia. Ingrese un mensaje valido: ";
             }
         }while(minusc == false || vacio == true);
 
